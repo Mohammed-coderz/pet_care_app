@@ -38,6 +38,7 @@ dependencies:
   flutter_secure_storage: ^10.2.0
   flutter_bloc: ^9.1.1
   equatable: ^2.0.8
+  flutter_svg: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -55,7 +56,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
+  assets:
+    - assets/images/svg/
+    - assets/images/png/
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
