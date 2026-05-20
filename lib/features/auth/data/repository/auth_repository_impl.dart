@@ -22,4 +22,12 @@ class AuthRepositoryImpl implements AuthRepository {
       deviceInfo: deviceInfo,
     );
   }
+  @override
+  Future<ApiResponse<LoginResponseEntity>> register({
+    required Map<String,dynamic> data,
+  }) async {
+    return await authRemoteDatasource.register(
+     data: data
+    );
+  }
 }

@@ -7,4 +7,7 @@ abstract class AuthRepository {
     required String password,
     required String deviceInfo,
   });
+  Future<ApiResponse<LoginResponseEntity>> register({
+    required Map<String,dynamic> data,
+  });
 }

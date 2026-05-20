@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pet_care/features/auth/domain/usecase/register_usecase.dart';
+import 'package:pet_care/features/auth/presentation/register/cubit/register_cubit.dart';
 import 'package:pet_care/features/splash/presentation/view/splash_screen.dart';
 
 import 'core/app_setting/theme/app_theme.dart';
@@ -47,6 +49,9 @@ void main() {
   final loginUsecase = LoginUsecase(
     authRepository: authRepository,
   );
+  final registerUsecase = RegisterUsecase(
+    authRepository: authRepository,
+  );
   ///
   runApp(
     MultiBlocProvider(
@@ -60,6 +65,11 @@ void main() {
         BlocProvider(
           create: (_) => LoginCubit(
             loginUsecase: loginUsecase,
+          ),
+        ),
+        BlocProvider(
+          create: (_) => RegisterCubit(
+            registerUsecase: registerUsecase,
           ),
         ),
       ],

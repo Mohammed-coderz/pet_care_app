@@ -9,6 +9,9 @@ abstract class AuthRemoteDatasource {
     required String password,
     required String deviceInfo,
   });
+  Future<ApiResponse<LoginResponseModel>> register({
+    required Map<String,dynamic> data,
+  });
 }
 
 class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
@@ -25,6 +28,20 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         'password': password,
         'device_info': deviceInfo,
       },
+    );
+
+    return ApiResponse<LoginResponseModel>.fromJson(
+      response.data,
+      fromJson: (data) => LoginResponseModel.fromJson(data),
+    );
+  }
+  @override
+  Future<ApiResponse<LoginResponseModel>> register({
+    required Map<String,dynamic> data,
+  }) async {
+    final response = await ApiClient.post(
+      endpoint: ApiConst.register,
+      data: data,
     );
 
     return ApiResponse<LoginResponseModel>.fromJson(
