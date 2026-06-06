@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pet_care/core/utils/responsive.dart';
 
 import '../../data/model/onboarding_model.dart';
@@ -40,7 +41,7 @@ class OnboardingPageItem extends StatelessWidget {
             item.title,
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineMedium?.copyWith(
-              fontSize: 32,
+              fontSize: 32.sp,
               fontWeight: FontWeight.w900,
               height: 1.15,
             ),
@@ -52,7 +53,7 @@ class OnboardingPageItem extends StatelessWidget {
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
               color: theme.textTheme.bodyMedium?.color,
-              fontSize: 16,
+              fontSize: 16.sp,
               fontWeight: FontWeight.w400,
               height: 1.55,
             ),

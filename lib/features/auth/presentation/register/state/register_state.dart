@@ -1,4 +1,4 @@
-import '../../../domain/entity/login_response_entity.dart';
+import '../../../domain/entity/register_response_entity.dart';
 
 abstract class RegisterState {}
 
@@ -8,11 +8,11 @@ class RegisterLoadingState extends RegisterState {}
 
 class RegisterSuccessState extends RegisterState {
   final String message;
-  final LoginResponseEntity RegisterResponse;
+  final RegisterResponseEntity registerResponse;
 
   RegisterSuccessState({
     required this.message,
-    required this.RegisterResponse,
+    required this.registerResponse,
   });
 }
 

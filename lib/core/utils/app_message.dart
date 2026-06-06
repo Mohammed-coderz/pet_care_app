@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppMessage {
   AppMessage._();
@@ -95,8 +96,8 @@ class AppMessage {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
+                style:  TextStyle(
+                  fontSize: 22.sp,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -105,7 +106,7 @@ class AppMessage {
                 message,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 15.sp,
                   height: 1.4,
                   color: Colors.grey.shade700,
                 ),
@@ -199,8 +200,8 @@ class AppMessage {
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 22,
+                  style:  TextStyle(
+                    fontSize: 22.sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -209,7 +210,7 @@ class AppMessage {
                   message,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 15.sp,
                     height: 1.4,
                     color: Colors.grey.shade700,
                   ),

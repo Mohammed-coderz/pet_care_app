@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/constant/app_const.dart';
-import '../../../../../core/storage/secure_storage_helper.dart';
+
 import '../../../domain/usecase/register_usecase.dart';
 import '../state/register_state.dart';
 
@@ -12,30 +11,20 @@ class RegisterCubit extends Cubit<RegisterState> {
   }) : super(RegisterInitialState());
 
   Future<void> register({
-    required Map<String,dynamic> data,
+    required Map<String, dynamic> data,
   }) async {
     emit(RegisterLoadingState());
 
     try {
       final result = await registerUsecase(
-       data: data
+        data: data,
       );
 
       if (result.success && result.data != null) {
-        await SecureStorageHelper.write(
-          key: AppConst.accessTokenKey,
-          value: result.data!.accessToken,
-        );
-
-        await SecureStorageHelper.write(
-          key: AppConst.refreshTokenKey,
-          value: result.data!.refreshToken,
-        );
-
         emit(
           RegisterSuccessState(
             message: result.message,
-            RegisterResponse: result.data!,
+            registerResponse: result.data!,
           ),
         );
       } else {

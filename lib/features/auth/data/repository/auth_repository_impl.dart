@@ -1,14 +1,15 @@
 import '../../../../core/network/api_response.dart';
 import '../../domain/entity/login_response_entity.dart';
+import '../../domain/entity/register_response_entity.dart';
+import '../../domain/entity/request_email_verification_entity.dart';
+import '../../domain/entity/verify_email_code_entity.dart';
 import '../../domain/repository/auth_repository.dart';
 import '../datasource/auth_remote_datasource.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;
 
-  AuthRepositoryImpl({
-    required this.authRemoteDatasource,
-  });
+  AuthRepositoryImpl({required this.authRemoteDatasource});
 
   @override
   Future<ApiResponse<LoginResponseEntity>> login({
@@ -22,12 +23,26 @@ class AuthRepositoryImpl implements AuthRepository {
       deviceInfo: deviceInfo,
     );
   }
+
   @override
-  Future<ApiResponse<LoginResponseEntity>> register({
-    required Map<String,dynamic> data,
+  Future<ApiResponse<RegisterResponseEntity>> register({
+    required Map<String, dynamic> data,
   }) async {
-    return await authRemoteDatasource.register(
-     data: data
+    return await authRemoteDatasource.register(data: data);
+  }
+
+  @override
+  Future<ApiResponse<RequestEmailVerificationEntity>>
+  requestEmailVerification() async {
+    return await authRemoteDatasource.requestEmailVerification();
+  }
+
+  @override
+  Future<ApiResponse<VerifyEmailCodeEntity>> verifyEmailCode({
+    required String verificationCode,
+  }) async {
+    return await authRemoteDatasource.verifyEmailCode(
+      verificationCode: verificationCode,
     );
   }
 }

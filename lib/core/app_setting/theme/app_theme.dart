@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../constant/color_const.dart';
 
@@ -20,60 +21,58 @@ class AppTheme {
       error: ColorConst.error,
     ),
 
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: ColorConst.lightBackground,
       foregroundColor: ColorConst.lightTextPrimary,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: FontWeight.w800,
       ),
-      iconTheme: IconThemeData(
-        color: ColorConst.lightTextPrimary,
-      ),
+      iconTheme: IconThemeData(color: ColorConst.lightTextPrimary),
     ),
 
-    textTheme: const TextTheme(
+    textTheme: TextTheme(
       headlineLarge: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 32,
+        fontSize: 32.sp,
         fontWeight: FontWeight.w800,
       ),
       headlineMedium: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 28,
+        fontSize: 28.sp,
         fontWeight: FontWeight.w800,
       ),
       headlineSmall: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 24,
+        fontSize: 24.sp,
         fontWeight: FontWeight.w700,
       ),
       titleLarge: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: FontWeight.w700,
       ),
       titleMedium: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w600,
       ),
       bodyLarge: TextStyle(
         color: ColorConst.lightTextPrimary,
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w400,
       ),
       bodyMedium: TextStyle(
         color: ColorConst.lightTextSecondary,
-        fontSize: 14,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w400,
       ),
       bodySmall: TextStyle(
         color: ColorConst.lightTextSecondary,
-        fontSize: 12,
+        fontSize: 12.sp,
         fontWeight: FontWeight.w400,
       ),
     ),
@@ -86,41 +85,25 @@ class AppTheme {
         disabledForegroundColor: ColorConst.white,
         elevation: 0,
         minimumSize: const Size(double.infinity, 54),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
       ),
     ),
 
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: ColorConst.primary,
-        side: const BorderSide(
-          color: ColorConst.primary,
-          width: 1.2,
-        ),
+        side: const BorderSide(color: ColorConst.primary, width: 1.2),
         minimumSize: const Size(double.infinity, 54),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
       ),
     ),
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: ColorConst.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 16,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       labelStyle: const TextStyle(
         color: ColorConst.lightTextSecondary,
         fontWeight: FontWeight.w500,
@@ -133,36 +116,23 @@ class AppTheme {
       suffixIconColor: ColorConst.neutral500,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.lightBorder,
-        ),
+        borderSide: const BorderSide(color: ColorConst.lightBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.lightBorder,
-        ),
+        borderSide: const BorderSide(color: ColorConst.lightBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.primary,
-          width: 1.4,
-        ),
+        borderSide: const BorderSide(color: ColorConst.primary, width: 1.4),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.error,
-          width: 1.2,
-        ),
+        borderSide: const BorderSide(color: ColorConst.error, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.error,
-          width: 1.4,
-        ),
+        borderSide: const BorderSide(color: ColorConst.error, width: 1.4),
       ),
     ),
 
@@ -172,9 +142,7 @@ class AppTheme {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(
-          color: ColorConst.lightBorder,
-        ),
+        side: const BorderSide(color: ColorConst.lightBorder),
       ),
     ),
 
@@ -183,9 +151,7 @@ class AppTheme {
       thickness: 1,
     ),
 
-    iconTheme: const IconThemeData(
-      color: ColorConst.neutral700,
-    ),
+    iconTheme: const IconThemeData(color: ColorConst.neutral700),
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -203,60 +169,58 @@ class AppTheme {
       error: ColorConst.error,
     ),
 
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: ColorConst.darkBackground,
       foregroundColor: ColorConst.darkTextPrimary,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: FontWeight.w800,
       ),
-      iconTheme: IconThemeData(
-        color: ColorConst.darkTextPrimary,
-      ),
+      iconTheme: IconThemeData(color: ColorConst.darkTextPrimary),
     ),
 
-    textTheme: const TextTheme(
+    textTheme: TextTheme(
       headlineLarge: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 32,
+        fontSize: 32.sp,
         fontWeight: FontWeight.w800,
       ),
       headlineMedium: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 28,
+        fontSize: 28.sp,
         fontWeight: FontWeight.w800,
       ),
       headlineSmall: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 24,
+        fontSize: 24.sp,
         fontWeight: FontWeight.w700,
       ),
       titleLarge: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: FontWeight.w700,
       ),
       titleMedium: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w600,
       ),
       bodyLarge: TextStyle(
         color: ColorConst.darkTextPrimary,
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w400,
       ),
       bodyMedium: TextStyle(
         color: ColorConst.darkTextSecondary,
-        fontSize: 14,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w400,
       ),
       bodySmall: TextStyle(
         color: ColorConst.darkTextSecondary,
-        fontSize: 12,
+        fontSize: 12.sp,
         fontWeight: FontWeight.w400,
       ),
     ),
@@ -269,41 +233,25 @@ class AppTheme {
         disabledForegroundColor: ColorConst.neutral300,
         elevation: 0,
         minimumSize: const Size(double.infinity, 54),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
       ),
     ),
 
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: ColorConst.primary300,
-        side: const BorderSide(
-          color: ColorConst.primary300,
-          width: 1.2,
-        ),
+        side: const BorderSide(color: ColorConst.primary300, width: 1.2),
         minimumSize: const Size(double.infinity, 54),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w700),
       ),
     ),
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: ColorConst.darkSurface,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 16,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       labelStyle: const TextStyle(
         color: ColorConst.darkTextSecondary,
         fontWeight: FontWeight.w500,
@@ -316,36 +264,23 @@ class AppTheme {
       suffixIconColor: ColorConst.neutral300,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.darkBorder,
-        ),
+        borderSide: const BorderSide(color: ColorConst.darkBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.darkBorder,
-        ),
+        borderSide: const BorderSide(color: ColorConst.darkBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.primary,
-          width: 1.4,
-        ),
+        borderSide: const BorderSide(color: ColorConst.primary, width: 1.4),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.error,
-          width: 1.2,
-        ),
+        borderSide: const BorderSide(color: ColorConst.error, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: ColorConst.error,
-          width: 1.4,
-        ),
+        borderSide: const BorderSide(color: ColorConst.error, width: 1.4),
       ),
     ),
 
@@ -355,9 +290,7 @@ class AppTheme {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(
-          color: ColorConst.darkBorder,
-        ),
+        side: const BorderSide(color: ColorConst.darkBorder),
       ),
     ),
 
@@ -366,8 +299,6 @@ class AppTheme {
       thickness: 1,
     ),
 
-    iconTheme: const IconThemeData(
-      color: ColorConst.neutral300,
-    ),
+    iconTheme: const IconThemeData(color: ColorConst.neutral300),
   );
 }

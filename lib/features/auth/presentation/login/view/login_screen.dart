@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pet_care/core/presentation/button/custom_button.dart';
 import 'package:pet_care/core/utils/responsive.dart';
 
 import '../../../../../core/app_setting/theme/presentation/cubit/theme_cubit.dart';
@@ -7,11 +9,13 @@ import '../../../../../core/constant/color_const.dart';
 import '../../../../../core/constant/png_const.dart';
 import '../../../../../core/utils/app_message.dart';
 import '../../../../../core/utils/app_validator.dart';
+import '../../email_verification/cubit/email_verification_cubit.dart';
+import '../../email_verification/view/email_verification_screen.dart';
+import '../../register/view/register_screen.dart';
 import '../cubit/login_cubit.dart';
 import '../state/login_state.dart';
-import '../widget/auth_button.dart';
 import '../widget/auth_header_image.dart';
-import '../widget/auth_text_field.dart';
+import '../../../../../core/presentation/text_field/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -53,12 +57,12 @@ class _LoginScreenState extends State<LoginScreen> {
   void _goToRegister() {
     debugPrint('Go to register screen');
 
-    // Navigator.push(
-    //   context,
-    //   MaterialPageRoute(
-    //     builder: (_) => const RegisterScreen(),
-    //   ),
-    // );
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const RegisterScreen(),
+      ),
+    );
   }
 
   void _forgotPassword() {
@@ -76,6 +80,99 @@ class _LoginScreenState extends State<LoginScreen> {
     // );
   }
 
+  String _getAccountStatusMessage(String accountStatus) {
+    switch (accountStatus) {
+      case 'pending':
+        return 'Your account is pending approval. Please wait until it is activated.';
+      case 'inactive':
+        return 'Your account is inactive. Please contact support.';
+      case 'blocked':
+        return 'Your account is blocked. Please contact support.';
+      default:
+        return 'Your account is not active. Please contact support.';
+    }
+  }
+
+  void _handleLoginNavigation(LoginSuccessState state) {
+    final user = state.loginResponse.user;
+
+    final accountStatus = user.accountStatus?.toLowerCase();
+
+    if (accountStatus != null && accountStatus != 'active') {
+      AppMessage.showErrorDialog(
+        context,
+        title: 'Account Not Active',
+        message: _getAccountStatusMessage(accountStatus),
+      );
+      return;
+    }
+
+    if (user.isEmailVerified != true) {
+      AppMessage.showSuccessDialog(
+        context,
+        title: 'Welcome',
+        message: 'Login successful. Please verify your email to continue.',
+        buttonText: 'Verify Email',
+        onPressed: () {
+          context.read<EmailVerificationCubit>().requestEmailVerification();
+          // Later:
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (_) => EmailVerificationScreen(
+                email: user.email,
+              ),
+            ),
+          );
+
+          debugPrint('Go to Verify Email Screen: ${user.email}');
+        },
+      );
+      return;
+    }
+
+    if (user.isPhoneVerified == false) {
+      AppMessage.showSuccessDialog(
+        context,
+        title: 'Welcome',
+        message: 'Login successful. Please verify your phone number to continue.',
+        buttonText: 'Verify Phone',
+        onPressed: () {
+          // Later:
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (_) => VerifyPhoneScreen(
+          //       phone: user.phone,
+          //     ),
+          //   ),
+          // );
+
+          debugPrint('Go to Verify Phone Screen: ${user.phone}');
+        },
+      );
+      return;
+    }
+
+    AppMessage.showSuccessDialog(
+      context,
+      title: 'Welcome',
+      message: state.message,
+      buttonText: 'Continue',
+      onPressed: () {
+        // Later:
+        // Navigator.pushReplacement(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (_) => const HomeScreen(),
+        //   ),
+        // );
+
+        debugPrint('Go to Home/Profile Screen');
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -83,13 +180,14 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocConsumer<LoginCubit, LoginState>(
       listener: (context, state) {
         if (state is LoginSuccessState) {
-          AppMessage.showSuccessDialog(
-            context,
-            title: 'Welcome',
-            message: state.message,
-            buttonText: 'Continue',
-            onPressed: _goNextAfterLogin,
-          );
+          // AppMessage.showSuccessDialog(
+          //   context,
+          //   title: 'Welcome',
+          //   message: state.message,
+          //   buttonText: 'Continue',
+          //   onPressed: _goNextAfterLogin,
+          // );
+          _handleLoginNavigation(state);
         }
 
         if (state is LoginErrorState) {
@@ -118,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineLarge?.copyWith(
                             color: theme.colorScheme.primary,
-                            fontSize: 36,
+                            fontSize: 36.sp,
                             fontWeight: FontWeight.w900,
                             height: 1.1,
                           ),
@@ -129,13 +227,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           textAlign: TextAlign.center,
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: ColorConst.neutral700,
-                            fontSize: 18,
+                            fontSize: 18.sp,
                             fontWeight: FontWeight.w400,
                             height: 1.35,
                           ),
                         ),
                         SizedBox(height: responsiveHeight(context, 24)),
-                        AuthTextField(
+                        CustomTextField(
                           controller: _loginController,
                           title: 'Email Address',
                           hint: 'you@example.com',
@@ -144,7 +242,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           validator: AppValidator.login,
                         ),
                         SizedBox(height: responsiveHeight(context, 16)),
-                        AuthTextField(
+                        CustomTextField(
                           controller: _passwordController,
                           title: 'Password',
                           hint: '••••••••',
@@ -175,14 +273,14 @@ class _LoginScreenState extends State<LoginScreen> {
                               'Forgot password?',
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: theme.colorScheme.primary,
-                                fontSize: 16,
+                                fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
                         ),
                         SizedBox(height: responsiveHeight(context, 24)),
-                        AuthButton(
+                        CustomButton(
                           text: 'Login',
                           isLoading: isLoading,
                           onPressed: _login,
@@ -195,7 +293,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               "Don't have an account? ",
                               style: theme.textTheme.titleMedium?.copyWith(
                                 color: ColorConst.neutral700,
-                                fontSize: 17,
+                                fontSize: 17.sp,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
@@ -205,7 +303,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 'Register here',
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   color: ColorConst.secondary,
-                                  fontSize: 17,
+                                  fontSize: 17.sp,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),

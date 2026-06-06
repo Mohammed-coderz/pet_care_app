@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pet_care/features/auth/domain/usecase/register_usecase.dart';
 import 'package:pet_care/features/auth/presentation/register/cubit/register_cubit.dart';
 import 'package:pet_care/features/splash/presentation/view/splash_screen.dart';
@@ -16,6 +17,9 @@ import 'core/network/api_client.dart';
 import 'features/auth/data/datasource/auth_remote_datasource.dart';
 import 'features/auth/data/repository/auth_repository_impl.dart';
 import 'features/auth/domain/usecase/login_usecase.dart';
+import 'features/auth/domain/usecase/request_email_verification_usecase.dart';
+import 'features/auth/domain/usecase/verify_email_code_usecase.dart';
+import 'features/auth/presentation/email_verification/cubit/email_verification_cubit.dart';
 import 'features/auth/presentation/login/cubit/login_cubit.dart';
 
 void main() {
@@ -52,6 +56,12 @@ void main() {
   final registerUsecase = RegisterUsecase(
     authRepository: authRepository,
   );
+  final requestEmailVerificationUseCase = RequestEmailVerificationUseCase(
+    authRepository: authRepository,
+  );
+  final verifyEmailCodeUseCase = VerifyEmailCodeUseCase(
+    authRepository: authRepository,
+  );
   ///
   runApp(
     MultiBlocProvider(
@@ -72,6 +82,12 @@ void main() {
             registerUsecase: registerUsecase,
           ),
         ),
+        BlocProvider(
+          create: (_) => EmailVerificationCubit(
+            requestEmailVerificationUseCase: requestEmailVerificationUseCase,
+            verifyEmailCodeUseCase: verifyEmailCodeUseCase,
+          ),
+        ),
       ],
       child: const MyApp(),
     ),
@@ -83,23 +99,25 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ThemeCubit, ThemeState>(
-      builder: (context, state) {
-        return MaterialApp(
-          title: AppConst.appName,
-
-          debugShowCheckedModeBanner: false,
-
-          theme: AppTheme.lightTheme,
-
-          darkTheme: AppTheme.darkTheme,
-
-          themeMode: state.themeMode,
-
-          home: SplashScreen(),
+    return ScreenUtilInit(
+      designSize: const Size(440, 932),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return BlocBuilder<ThemeCubit, ThemeState>(
+          builder: (context, state) {
+            return MaterialApp(
+              title: AppConst.appName,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: state.themeMode,
+              home: child,
+            );
+          },
         );
       },
+      child: const SplashScreen(),
     );
   }
 }
-

@@ -1,5 +1,5 @@
 import '../../../../core/network/api_response.dart';
-import '../entity/login_response_entity.dart';
+import '../entity/register_response_entity.dart';
 import '../repository/auth_repository.dart';
 
 class RegisterUsecase {
@@ -9,7 +9,7 @@ class RegisterUsecase {
     required this.authRepository,
   });
 
-  Future<ApiResponse<LoginResponseEntity>> call({
+  Future<ApiResponse<RegisterResponseEntity>> call({
     required Map<String,dynamic> data
   }) async {
     return await authRepository.register(

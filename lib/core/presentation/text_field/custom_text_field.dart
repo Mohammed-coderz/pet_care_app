@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../core/constant/color_const.dart';
+import '../../constant/color_const.dart';
 
-class AuthTextField extends StatelessWidget {
+class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String title;
   final String hint;
@@ -12,7 +13,7 @@ class AuthTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
 
-  const AuthTextField({
+  const CustomTextField({
     super.key,
     required this.controller,
     required this.title,
@@ -34,7 +35,7 @@ class AuthTextField extends StatelessWidget {
         Text(
           title,
           style: theme.textTheme.titleMedium?.copyWith(
-            fontSize: 18,
+            fontSize: 18.sp,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -45,7 +46,7 @@ class AuthTextField extends StatelessWidget {
           keyboardType: keyboardType,
           validator: validator,
           style: theme.textTheme.titleMedium?.copyWith(
-            fontSize: 18,
+            fontSize: 18.sp,
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
@@ -63,7 +64,7 @@ class AuthTextField extends StatelessWidget {
             ),
             hintStyle: theme.textTheme.titleMedium?.copyWith(
               color: ColorConst.neutral300,
-              fontSize: 19,
+              fontSize: 19.sp,
               fontWeight: FontWeight.w400,
             ),
             prefixIconColor: ColorConst.neutral500,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pet_care/core/utils/responsive.dart';
 
 import '../../../../core/constant/png_const.dart';
@@ -137,7 +138,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   'Skip',
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: theme.colorScheme.primary,
-                    fontSize: 18,
+                    fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

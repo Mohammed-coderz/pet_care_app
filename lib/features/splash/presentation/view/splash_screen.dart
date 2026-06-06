@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pet_care/core/utils/responsive.dart';
 
@@ -97,7 +98,7 @@ class _SplashScreenState extends State<SplashScreen>
                     'Pet Care',
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                       color: ColorConst.white,
-                      fontSize: 38,
+                      fontSize: 38.sp,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -106,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen>
                     'Care for your pet, every day',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: ColorConst.primary100,
-                      fontSize: 18,
+                      fontSize: 18.sp,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
